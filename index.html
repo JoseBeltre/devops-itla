@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>OPERACIÓN FONOLLOSA: EL SECRETO DEL PAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700;800&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary": "#c0c9be",
+            "surface-container": "#201f1f",
+            "tertiary-container": "#656e65",
+            "inverse-primary": "#bf0022",
+            "tertiary-fixed-dim": "#c0c9be",
+            "on-surface-variant": "#e7bcba",
+            "on-background": "#e5e2e1",
+            "surface-bright": "#3a3939",
+            "primary-fixed-dim": "#ffb3af",
+            "on-tertiary-fixed": "#161d16",
+            "inverse-on-surface": "#313030",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#0e0e0e",
+            "primary-fixed": "#ffdad7",
+            "surface-container-high": "#2a2a2a",
+            "on-primary": "#68000e",
+            "on-primary-fixed": "#410005",
+            "primary": "#ffb3af",
+            "on-secondary-container": "#725f00",
+            "background": "#131313",
+            "on-tertiary": "#2a322b",
+            "on-primary-container": "#ffeae8",
+            "outline": "#ae8885",
+            "error-container": "#93000a",
+            "secondary": "#fff9ef",
+            "surface-variant": "#353534",
+            "on-tertiary-container": "#e8f1e5",
+            "surface-tint": "#ffb3af",
+            "secondary-container": "#ffdb3c",
+            "on-secondary": "#3a3000",
+            "on-error": "#690005",
+            "surface-dim": "#131313",
+            "inverse-surface": "#e5e2e1",
+            "tertiary-fixed": "#dce5d9",
+            "outline-variant": "#5d3f3d",
+            "surface-container-highest": "#353534",
+            "on-secondary-fixed": "#221b00",
+            "on-secondary-fixed-variant": "#544600",
+            "on-tertiary-fixed-variant": "#404940",
+            "primary-container": "#d90429",
+            "on-surface": "#e5e2e1",
+            "surface-container-low": "#1c1b1b",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#930018",
+            "secondary-fixed": "#ffe16d",
+            "surface": "#131313",
+            "secondary-fixed-dim": "#e9c400"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter": "24px",
+            "section-gap": "120px",
+            "margin-desktop": "64px",
+            "base": "8px",
+            "margin-mobile": "20px"
+          },
+          fontFamily: {
+            "headline-lg-mobile": ["Archivo Narrow"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg": ["Archivo Narrow"],
+            "headline-xl": ["Archivo Narrow"],
+            "body-lg": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "body-md": ["Inter"]
+          },
+          fontSize: {
+            "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "headline-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .texture-overlay {
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.05"/></svg>');
+      pointer-events: none;
+    }
+
+    .stamp {
+      border: 2px solid theme('colors.primary-container');
+      color: theme('colors.primary-container');
+      padding: 4px 8px;
+      transform: rotate(-15deg);
+      display: inline-block;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .glitch-hover:hover {
+      animation: glitch 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+      background-color: theme('colors.primary-container');
+      color: white;
+    }
+
+    @keyframes glitch {
+      0% {
+        transform: translate(0)
+      }
+
+      20% {
+        transform: translate(-2px, 2px)
+      }
+
+      40% {
+        transform: translate(-2px, -2px)
+      }
+
+      60% {
+        transform: translate(2px, 2px)
+      }
+
+      80% {
+        transform: translate(2px, -2px)
+      }
+
+      100% {
+        transform: translate(0)
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background text-on-background font-body-md relative antialiased selection:bg-primary-container selection:text-white">
+  <!-- Global Texture Overlay -->
+  <div class="fixed inset-0 texture-overlay z-0"></div>
+  <!-- TopAppBar Component -->
+  <header
+    class="fixed w-full top-0 z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-gutter py-4 mx-auto">
+    <div class="text-label-md font-bold tracking-tighter text-primary uppercase border-l-4 border-primary pl-2">
+      OPERACIÓN FONOLLOSA
+    </div>
+    <nav class="hidden md:flex gap-6">
+      <a class="text-primary font-bold border-b-2 border-primary pb-1" href="#dossier">Dossier</a>
+      <a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300"
+        href="#cronologia">Cronología</a>
+      <a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300"
+        href="#honor">Honor</a>
+      <a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300"
+        href="#paradoja">La Paradoja</a>
+    </nav>
+    <button
+      class="hidden md:block bg-transparent border border-white text-white font-label-md px-4 py-2 uppercase tracking-widest hover:bg-white hover:text-black transition-colors duration-300 glitch-hover">
+      UNIRSE A LA RESISTENCIA
+    </button>
+    <button class="md:hidden text-primary">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </header>
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section
+      class="relative min-h-screen flex items-center justify-center pt-20 px-margin-mobile md:px-margin-desktop overflow-hidden border-b-8 border-primary-container">
+      <div class="absolute inset-0 z-0">
+        <img alt="" class="w-full h-full object-cover opacity-30 mix-blend-multiply"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL9GbM7Awzhz64DI31DLEfPOhjJ0CX8nkLZ1-76L2ibQ28ZEKabgBHvOXiuzrLDAmFgWkaU8_08ftq1x-GCCEaKvJWHEWhEKw_i2XTUpKxX9pHRxpU754InbNZaW5ZYxWH4Ur0oXBlBuS_lfkFabR-2SDLImKI8-rGoeG-0HWRVEX34re33myFY_UcZOnDz6mtthL1CR12At2IPID_1N0N-c8PT6OHFpOqJH4JBOmcqzbMEJHrcM6Q5pDxcBefqwHrKVY-qIIDoKo">
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+      </div>
+      <div class="relative z-10 max-w-4xl text-center flex flex-col items-center gap-6">
+        <div class="stamp mb-4 font-label-md">ALTO SECRETO</div>
+        <h1 class="font-headline-lg-mobile md:font-headline-xl text-white uppercase leading-tight">
+          ¿Qué decía la nota que salvó <br><span class="text-primary-container">el mayor atraco de la historia</span>?
+        </h1>
+        <p
+          class="font-body-lg text-on-surface-variant max-w-2xl mt-4 border-l-2 border-primary-container pl-4 text-left">
+          El pacto final entre El Profesor y su sobrino Rafael no fue una transacción. Fue el reclutamiento definitivo.
+          La herencia de la Resistencia.
+        </p>
+        <div class="mt-8 flex gap-4">
+          <a class="bg-primary-container text-white font-label-md px-8 py-4 uppercase tracking-widest hover:bg-red-800 transition-colors"
+            href="#dossier">
+            ABRIR EL DOSSIER
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- Sección "El Dossier" -->
+    <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto" id="dossier">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-4 flex flex-col gap-4">
+          <h2 class="font-headline-lg text-primary uppercase border-b border-outline-variant pb-2">El Dossier</h2>
+          <p class="font-body-md text-on-surface-variant">
+            Análisis Psicológico del Legado Fonollosa. Clasificado bajo nivel de máxima seguridad.
+          </p>
+          <div class="bg-surface-container-high p-4 border border-outline-variant relative mt-4">
+            <div
+              class="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-primary-container flex items-center justify-center shadow-lg">
+              <span class="w-2 h-2 bg-white rounded-full"></span>
+            </div>
+            <h3 class="font-label-md text-secondary uppercase mb-2">Sujeto: Rafael</h3>
+            <p class="font-body-sm text-tertiary-fixed-dim">
+              No fue sobornado. Fue reclutado como el legítimo sucesor de Berlín. El engaño fue la prueba de fuego.
+            </p>
+          </div>
+        </div>
+        <div
+          class="md:col-span-8 bg-surface-container-lowest p-8 border-2 border-surface-variant relative transform rotate-1 shadow-2xl">
+          <div class="absolute top-4 right-4 text-primary-container opacity-50">
+            <span class="material-symbols-outlined" style="font-size: 48px;">fingerprint</span>
+          </div>
+          <h3 class="font-headline-lg-mobile text-white mb-6 uppercase">Documento 4A: La Herencia</h3>
+          <div class="font-body-md text-on-surface space-y-4 font-mono">
+            <p class="">&gt; Análisis preliminar de la nota entregada por Alicia Sierra a Rafael.</p>
+            <p class="">&gt; El contenido exacto sigue clasificado, pero el efecto es claro: Rafael depuso las armas
+              inmediatamente.</p>
+            <p class="">&gt; Conclusión: La nota apeló a la lealtad de sangre y al ego intelectual compartido de los
+              Fonollosa. El oro no era el botín, era el símbolo de una causa mayor.</p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-outline border-dashed flex justify-between items-center">
+            <span class="font-label-sm text-outline-variant uppercase">Estatus: Confirmado</span>
+            <span class="stamp font-label-sm">CLASIFICADO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Sección "La Paradoja del Oro" -->
+    <section class="py-section-gap relative min-h-screen flex items-center" id="paradoja">
+      <div class="absolute inset-0 z-0">
+        <img alt="" class="w-full h-full object-cover opacity-20 mix-blend-darken grayscale"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_Gu6KCDxj5lZEBthu1HkyOfz2v23VxqWBzJFoa-aSWPV76T7eYX9qpd4MXPz_AIy6Ymx0c0mzh6RGs6dmyr0Va6KK_aLc1mYjXyro7AOSxRhJ_dOu3YK42vTkKgDcbarYZEohXToJcYQXB4U3GxQjuZN84UlvMYcm857z2sYlY-UhzF0KL5Ug2iW3HyRbd1ZLL0sRoJlPN3I8itabXf1_7X86MTPOQktE5iYBTyjr9wcZPnL6G-y8tpUcxNFfmsg_LkvnkH2WdSI">
+        <div class="absolute inset-0 bg-surface/80"></div>
+      </div>
+      <div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+        <div
+          class="bg-surface-container-highest border border-primary-container/50 p-8 md:p-12 max-w-3xl ml-auto backdrop-blur-sm relative">
+          <!-- Red String Connector Visual -->
+          <svg class="absolute -left-32 top-1/2 w-32 h-2 text-primary-container hidden md:block"
+            preserveAspectRatio="none" viewBox="0 0 100 10">
+            <path d="M0,5 Q50,-10 100,5" fill="none" stroke="currentColor" stroke-width="2"></path>
+            <circle cx="100" cy="5" fill="currentColor" r="4"></circle>
+          </svg>
+          <h2 class="font-headline-lg text-secondary-fixed uppercase mb-6 flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary-container">lock</span>
+            La Paradoja del Oro
+          </h2>
+          <div class="space-y-6 font-body-lg text-on-surface-variant">
+            <p class="">
+              El oro robado del Banco de España era inútil sin el plan maestro del Profesor. Rafael, con su mente
+              analítica, lo entendió de inmediato.
+            </p>
+            <p class="border-l-4 border-secondary-container pl-4 text-white font-medium">
+              "Su libertad dependía directamente de la supervivencia de su tío."
+            </p>
+            <p class="">
+              Si el Profesor caía, el oro se convertía en plomo. La nota fue el recordatorio brutal de esta simbiosis.
+              No había victoria independiente, solo la victoria de la familia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Sección "Honor y Tradición" -->
+    <section
+      class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto border-t border-outline-variant border-dashed"
+      id="honor">
+      <div class="text-center mb-12">
+        <h2 class="font-headline-lg text-white uppercase mb-4">Honor y Tradición</h2>
+        <div class="w-24 h-1 bg-primary-container mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div
+          class="bg-surface-container-high p-6 border border-surface-variant hover:border-primary-container transition-colors group">
+          <div class="text-primary-container mb-4">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+          </div>
+          <h3 class="font-label-md text-secondary uppercase mb-2 group-hover:text-primary transition-colors">La
+            Invocación</h3>
+          <p class="font-body-sm text-on-surface-variant">
+            El Profesor invocó el espíritu de Andrés de Fonollosa (Berlín) para cerrar la brecha generacional entre él y
+            Rafael.
+          </p>
+        </div>
+        <!-- Card 2 -->
+        <div
+          class="bg-surface-container-high p-6 border border-surface-variant hover:border-primary-container transition-colors group transform md:-translate-y-4">
+          <div class="text-primary-container mb-4">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+          </div>
+          <h3 class="font-label-md text-secondary uppercase mb-2 group-hover:text-primary transition-colors">El Retorno
+          </h3>
+          <p class="font-body-sm text-on-surface-variant">
+            El oro no fue devuelto por miedo, sino reclamado como una 'tradición familiar'. Un legado que superaba el
+            valor monetario.
+          </p>
+        </div>
+        <!-- Card 3 -->
+        <div
+          class="bg-surface-container-high p-6 border border-surface-variant hover:border-primary-container transition-colors group">
+          <div class="text-primary-container mb-4">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vpn_key</span>
+          </div>
+          <h3 class="font-label-md text-secondary uppercase mb-2 group-hover:text-primary transition-colors">La Llave
+          </h3>
+          <p class="font-body-sm text-on-surface-variant">
+            La nota contenía la llave conceptual que abría la bóveda final: la aceptación de Rafael de su lugar en la
+            banda.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- Call to Action -->
+    <section
+      class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest text-center relative overflow-hidden border-t-4 border-primary-container">
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+        <span class="material-symbols-outlined text-primary-container mb-4" style="font-size: 64px;">gavel</span>
+        <h2 class="font-headline-lg text-white uppercase mb-6">El Plan No Ha Terminado</h2>
+        <p class="font-body-lg text-on-surface-variant mb-8">
+          La resistencia necesita nuevas mentes. Si has entendido la paradoja, estás listo para el siguiente paso.
+        </p>
+        <button
+          class="bg-primary-container text-white font-headline-lg-mobile px-12 py-6 uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 glitch-hover shadow-[8px_8px_0px_0px_rgba(255,255,255,0.1)]">
+          UNIRSE A LA RESISTENCIA
+        </button>
+      </div>
+    </section>
+  </main>
+  <!-- Footer Component -->
+  <footer
+    class="bg-surface-container-lowest w-full py-section-gap border-t border-primary-container/30 flex flex-col items-center gap-base px-margin-desktop z-10 relative">
+    <div class="font-headline-lg text-primary mb-4">OPERACIÓN FONOLLOSA</div>
+
+
+    <div
+      class="max-w-2xl text-center border-t border-primary-container/20 pt-6 mt-4 font-body-md text-on-surface-variant/70 italic">
+      <p class="">Este es un <span class="text-primary font-bold">proyecto puramente académico</span>. No tiene ninguna
+        afiliación oficial con la serie ni con sus creadores. Todo el contenido se utiliza con fines educativos y de
+        diseño.</p>
+    </div>
+  </footer>
+
+
+</body>
+
+</html>
